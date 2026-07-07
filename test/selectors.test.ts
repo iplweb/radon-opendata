@@ -45,11 +45,11 @@ describe("filterProjectsByOrcid (matches projectManagers[].ORCID)", () => {
 describe("filterPatentsByOrcid (matches inventors[].persons[].relatedOrcid)", () => {
   const patents: Patent[] = [
     {
-      productTitles: ["Mine"],
+      productTitles: [{ code: "polski", value: "Mine" }],
       inventors: [{ persons: [{ lastName: "K", relatedOrcid: ME }] }],
     },
     {
-      productTitles: ["Theirs"],
+      productTitles: [{ code: "polski", value: "Theirs" }],
       inventors: [{ persons: [{ lastName: "K", relatedOrcid: OTHER }] }],
     },
   ];
@@ -57,12 +57,15 @@ describe("filterPatentsByOrcid (matches inventors[].persons[].relatedOrcid)", ()
   it("keeps only patents whose inventor ORCID matches", () => {
     const out = filterPatentsByOrcid(patents, ME);
     expect(out).toHaveLength(1);
-    expect(out[0]!.productTitles).toEqual(["Mine"]);
+    expect(out[0]!.productTitles?.[0]?.value).toBe("Mine");
   });
 
   it("drops patents whose inventor has no ORCID (unverifiable)", () => {
     const noOrcid: Patent[] = [
-      { productTitles: ["X"], inventors: [{ persons: [{ lastName: "K" }] }] },
+      {
+        productTitles: [{ value: "X" }],
+        inventors: [{ persons: [{ lastName: "K" }] }],
+      },
     ];
     expect(filterPatentsByOrcid(noOrcid, ME)).toEqual([]);
   });

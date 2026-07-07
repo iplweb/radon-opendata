@@ -20,7 +20,8 @@ describe("extractScientistCv", () => {
         {
           academicDegreeName: "Doktor",
           grantingYear: "2016",
-          grantingInstitutionName: "UP Poznań",
+          institutionName: "UP Poznań",
+          disciplineName: "technologia żywności i żywienia",
         },
       ],
       academicTitles: [{ academicTitleName: "Profesor", grantingYear: "2030" }],
@@ -34,6 +35,7 @@ describe("extractScientistCv", () => {
       name: "Doktor",
       year: "2016",
       institution: "UP Poznań",
+      discipline: "technologia żywności i żywienia",
     });
     expect(cv.titles[0]).toMatchObject({ name: "Profesor", year: "2030" });
     expect(cv.employment[0]?.institution).toBe("UP Poznań");
@@ -50,7 +52,7 @@ describe("extractProject", () => {
   it("maps title, funds, dates and competition", () => {
     const p: Project = {
       projectTitlePl: "Badanie soku",
-      financedCompetition: "MINIATURA",
+      projectClassification: "MINIATURA",
       totalFunds: 47861,
       projectStartDate: "2019-11-07",
       projectEndDate: "2020-11-06",
@@ -70,19 +72,28 @@ describe("extractProject", () => {
 });
 
 describe("extractPatent", () => {
-  it("joins productTitles and maps protection metadata", () => {
+  it("prefers the Polish productTitles value and maps protection metadata", () => {
     const p: Patent = {
-      productTitles: ["Baton", "wersja II"],
+      productTitles: [
+        { code: "polski", value: "Sposób kapsułkowania olejów" },
+        { code: "angielski", value: "Method of encapsulating oils" },
+      ],
       protectionType: "Wynalazek",
       publicationNumber: "PL12345",
       publicationDate: "2021-05-01",
       grantingInstitutionName: "UPRP",
     };
     expect(extractPatent(p)).toMatchObject({
-      title: "Baton; wersja II",
+      title: "Sposób kapsułkowania olejów",
       type: "Wynalazek",
       publicationNumber: "PL12345",
     });
+  });
+
+  it("falls back to the first productTitles value when there is no Polish one", () => {
+    expect(
+      extractPatent({ productTitles: [{ code: "angielski", value: "Only EN" }] }).title,
+    ).toBe("Only EN");
   });
 });
 

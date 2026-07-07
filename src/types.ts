@@ -25,8 +25,16 @@ export interface PersonalData {
 
 export interface AcademicDegree {
   academicDegreeName?: string | null;
+  academicDegreeKind?: string | null;
   grantingYear?: string | null;
+  /** `scientist` service field. */
+  institutionName?: string | null;
+  /** `employees` service field (kept for compatibility). */
   grantingInstitutionName?: string | null;
+  /** `scientist` service field. */
+  disciplineName?: string | null;
+  fieldName?: string | null;
+  /** `employees` service nested shape (kept for compatibility). */
   degreeClassification?: Array<{
     fieldName?: string | null;
     disciplineName?: string | null;
@@ -96,6 +104,12 @@ export interface Project {
   dataSource?: string | null;
 }
 
+/** A multilingual title as returned by POL-on (`{code: "polski", value}`). */
+export interface LocalizedText {
+  code?: string | null;
+  value?: string | null;
+}
+
 /** A person inside a patent's `inventors[].persons[]`. Note `relatedOrcid`. */
 export interface PatentPerson {
   firstName?: string | null;
@@ -112,7 +126,7 @@ export interface Inventor {
 /** Record from `GET /polon/products` (patents / protection rights). */
 export interface Patent {
   protectionUuid?: string;
-  productTitles?: string[] | null;
+  productTitles?: LocalizedText[] | null;
   protectionTitle?: string | null;
   protectionType?: string | null;
   publicationNumber?: string | null;

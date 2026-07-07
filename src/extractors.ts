@@ -27,8 +27,8 @@ export interface CvData {
 
 export interface ProjectData {
   title: string | null;
+  /** Programme / competition name, e.g. "MINIATURA", "LIDER". */
   competition: string | null;
-  classification: string | null;
   funds: number | null;
   startDate: string | null;
   endDate: string | null;
@@ -64,8 +64,9 @@ export function extractScientistCv(s: Scientist): CvData {
     degrees: (s.academicDegrees ?? []).map((d) => ({
       name: d.academicDegreeName ?? null,
       year: d.grantingYear ?? null,
-      institution: d.grantingInstitutionName ?? null,
-      discipline: d.degreeClassification?.[0]?.disciplineName ?? null,
+      institution: d.institutionName ?? d.grantingInstitutionName ?? null,
+      discipline:
+        d.disciplineName ?? d.degreeClassification?.[0]?.disciplineName ?? null,
     })),
     titles: (s.academicTitles ?? []).map((t) => ({
       name: t.academicTitleName ?? null,
@@ -92,8 +93,7 @@ export function extractScientistCv(s: Scientist): CvData {
 export function extractProject(p: Project): ProjectData {
   return {
     title: p.projectTitlePl ?? p.projectTitleEn ?? null,
-    competition: p.financedCompetition ?? null,
-    classification: p.projectClassification ?? null,
+    competition: p.projectClassification ?? p.financedCompetition ?? null,
     funds: p.totalFunds ?? p.receivedFunds ?? null,
     startDate: p.projectStartDate ?? null,
     endDate: p.projectEndDate ?? null,
@@ -106,8 +106,10 @@ export function extractProject(p: Project): ProjectData {
 
 export function extractPatent(p: Patent): PatentData {
   const titles = (p.productTitles ?? []).filter(nn);
+  const polish = titles.find((t) => t.code === "polski");
+  const chosen = polish?.value ?? titles[0]?.value ?? null;
   return {
-    title: titles.length ? titles.join("; ") : (p.protectionTitle ?? null),
+    title: chosen ?? p.protectionTitle ?? null,
     type: p.protectionType ?? null,
     publicationNumber: p.publicationNumber ?? null,
     publicationDate: p.publicationDate ?? null,

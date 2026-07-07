@@ -32,7 +32,10 @@ describe("fetchAchievementsByOrcid", () => {
       { projectTitlePl: "Theirs", projectManagers: [{ ORCID: OTHER }] },
     ];
     const patents: Patent[] = [
-      { productTitles: ["Pat"], inventors: [{ persons: [{ relatedOrcid: ME }] }] },
+      {
+        productTitles: [{ value: "Pat" }],
+        inventors: [{ persons: [{ relatedOrcid: ME }] }],
+      },
     ];
     const achievements: ArtisticAchievement[] = [
       { title: "Art", authors: [{ orcid: ME }] },
