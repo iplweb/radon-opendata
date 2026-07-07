@@ -33,7 +33,10 @@ describe("pickScientistByOrcid", () => {
 describe("filterProjectsByOrcid (matches projectManagers[].ORCID)", () => {
   const projects: Project[] = [
     { projectTitlePl: "Mine", projectManagers: [{ lastName: "K", ORCID: ME }] },
-    { projectTitlePl: "Theirs", projectManagers: [{ lastName: "K", ORCID: OTHER }] },
+    {
+      projectTitlePl: "Theirs",
+      projectManagers: [{ lastName: "K", ORCID: OTHER }],
+    },
   ];
 
   it("keeps only projects managed by the matching ORCID", () => {

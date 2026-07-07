@@ -15,7 +15,9 @@ function fakeFetch(body: unknown, init?: { status?: number }) {
 
 describe("createRadonClient / searchScientist", () => {
   it("POSTs to /scientist/search with the nested body and null token", async () => {
-    const { fn, calls } = fakeFetch({ results: [{ personalData: { orcid: "x" } }] });
+    const { fn, calls } = fakeFetch({
+      results: [{ personalData: { orcid: "x" } }],
+    });
     const client = createRadonClient({ fetch: fn });
 
     const out = await client.searchScientist({
@@ -85,12 +87,17 @@ describe("client error + config behaviour", () => {
   it("throws on a non-ok HTTP status", async () => {
     const { fn } = fakeFetch({ message: "boom" }, { status: 500 });
     const client = createRadonClient({ fetch: fn });
-    await expect(client.fetchProjects({ lastName: "X" })).rejects.toThrow(/500/);
+    await expect(client.fetchProjects({ lastName: "X" })).rejects.toThrow(
+      /500/,
+    );
   });
 
   it("honours a custom baseUrl", async () => {
     const { fn, calls } = fakeFetch({ results: [] });
-    const client = createRadonClient({ fetch: fn, baseUrl: "https://proxy.local/rad" });
+    const client = createRadonClient({
+      fetch: fn,
+      baseUrl: "https://proxy.local/rad",
+    });
     await client.fetchProjects({ lastName: "X" });
     expect(calls[0]!.url).toContain("https://proxy.local/rad/polon/projects");
   });

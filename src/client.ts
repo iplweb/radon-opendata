@@ -28,7 +28,9 @@ export interface RadonClient {
 export const DEFAULT_BASE_URL = "https://radon.nauka.gov.pl/opendata";
 
 /** Create a RAD-on OpenData client. Stateless; safe to reuse. */
-export function createRadonClient(options: RadonClientOptions = {}): RadonClient {
+export function createRadonClient(
+  options: RadonClientOptions = {},
+): RadonClient {
   const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
   const doFetch = options.fetch ?? globalThis.fetch;
   if (typeof doFetch !== "function") {
@@ -39,7 +41,9 @@ export function createRadonClient(options: RadonClientOptions = {}): RadonClient
 
   async function unwrap<T>(res: Response, endpoint: string): Promise<T[]> {
     if (!res.ok) {
-      throw new Error(`radon-opendata: ${endpoint} returned HTTP ${res.status}`);
+      throw new Error(
+        `radon-opendata: ${endpoint} returned HTTP ${res.status}`,
+      );
     }
     const data = (await res.json()) as RadonResponse<T>;
     return Array.isArray(data?.results) ? data.results : [];

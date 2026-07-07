@@ -38,14 +38,17 @@ describe("normalizeOrcid", () => {
 describe("orcidMatches", () => {
   it("matches identical ORCIDs across formats", () => {
     expect(
-      orcidMatches("0000-0002-0153-4624", "https://orcid.org/0000-0002-0153-4624"),
+      orcidMatches(
+        "0000-0002-0153-4624",
+        "https://orcid.org/0000-0002-0153-4624",
+      ),
     ).toBe(true);
   });
 
   it("does not match two different people", () => {
-    expect(
-      orcidMatches("0000-0002-0153-4624", "0000-0002-4977-3923"),
-    ).toBe(false);
+    expect(orcidMatches("0000-0002-0153-4624", "0000-0002-4977-3923")).toBe(
+      false,
+    );
   });
 
   it("is false when either side is missing or invalid", () => {

@@ -1,6 +1,10 @@
 {
-  "name": "radon-opendata",
+  "name": "@iplweb/radon-opendata",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "description": "Zero-dependency, framework-agnostic browser/Node client for the Polish RAD-on OpenData API (radon.nauka.gov.pl) — look up scientists, projects, patents and artistic achievements, with ORCID-based verification.",
   "type": "module",
   "exports": {

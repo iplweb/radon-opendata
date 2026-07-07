@@ -49,7 +49,10 @@ export async function fetchAchievementsByOrcid(
   query: AchievementsQuery,
   options: AchievementsOptions = {},
 ): Promise<AchievementsResult> {
-  const name: NameQuery = { firstName: query.firstName, lastName: query.lastName };
+  const name: NameQuery = {
+    firstName: query.firstName,
+    lastName: query.lastName,
+  };
   const report = (endpoint: string, error: unknown) => {
     options.onError?.(endpoint, error);
   };
@@ -58,16 +61,25 @@ export async function fetchAchievementsByOrcid(
     safe("scientist", () => client.searchScientist(name), report),
     safe("projects", () => client.fetchProjects(name), report),
     safe("patents", () => client.fetchPatents(name), report),
-    safe("artisticAchievements", () => client.fetchArtisticAchievements(name), report),
+    safe(
+      "artisticAchievements",
+      () => client.fetchArtisticAchievements(name),
+      report,
+    ),
   ]);
 
   const matched = pickScientistByOrcid(scientists, query.orcid);
   const cv = matched ? extractScientistCv(matched) : null;
-  const projectData = filterProjectsByOrcid(projects, query.orcid).map(extractProject);
-  const patentData = filterPatentsByOrcid(patents, query.orcid).map(extractPatent);
-  const achievementData = filterAchievementsByOrcid(achievements, query.orcid).map(
-    extractArtisticAchievement,
+  const projectData = filterProjectsByOrcid(projects, query.orcid).map(
+    extractProject,
   );
+  const patentData = filterPatentsByOrcid(patents, query.orcid).map(
+    extractPatent,
+  );
+  const achievementData = filterAchievementsByOrcid(
+    achievements,
+    query.orcid,
+  ).map(extractArtisticAchievement);
 
   return {
     cv,

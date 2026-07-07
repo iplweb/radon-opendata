@@ -1,4 +1,9 @@
-import type { ArtisticAchievement, Patent, Project, Scientist } from "./types.js";
+import type {
+  ArtisticAchievement,
+  Patent,
+  Project,
+  Scientist,
+} from "./types.js";
 
 /** Flat, render-ready shape of a scientist's CV. */
 export interface CvData {
@@ -117,7 +122,9 @@ export function extractPatent(p: Patent): PatentData {
   };
 }
 
-export function extractArtisticAchievement(a: ArtisticAchievement): AchievementData {
+export function extractArtisticAchievement(
+  a: ArtisticAchievement,
+): AchievementData {
   return {
     title: a.title ?? null,
     kind: a.achievementKind ?? null,

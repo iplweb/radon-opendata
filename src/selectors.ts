@@ -1,5 +1,10 @@
 import { orcidMatches } from "./orcid.js";
-import type { ArtisticAchievement, Patent, Project, Scientist } from "./types.js";
+import type {
+  ArtisticAchievement,
+  Patent,
+  Project,
+  Scientist,
+} from "./types.js";
 
 /**
  * From name-search results, pick the one scientist whose ORCID matches — this

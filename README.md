@@ -1,4 +1,8 @@
-# radon-opendata
+# @iplweb/radon-opendata
+
+[![CI](https://github.com/iplweb/radon-opendata/actions/workflows/ci.yml/badge.svg)](https://github.com/iplweb/radon-opendata/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@iplweb/radon-opendata)](https://www.npmjs.com/package/@iplweb/radon-opendata)
+[![license: MIT](https://img.shields.io/npm/l/@iplweb/radon-opendata)](./LICENSE)
 
 Zero-dependency, framework-agnostic client for the Polish **RAD-on OpenData**
 API ([radon.nauka.gov.pl](https://radon.nauka.gov.pl/)) — look up a scientist by
@@ -17,12 +21,12 @@ equals the one you already hold. Two `Jan Kowalski`s stop being a problem.
 
 Data comes from these live, CORS-open endpoints (verified 2026-07-07):
 
-| Dataset | Endpoint | Person filter | ORCID field used to verify |
-| --- | --- | --- | --- |
-| CV (degrees/titles/employment) | `POST /scientist/search` | `firstName`/`lastName` | `personalData.orcid` |
-| Research projects | `GET /polon/projects` | project manager name | `projectManagers[].ORCID` |
-| Patents / protection rights | `GET /polon/products` | inventor name | `inventors[].persons[].relatedOrcid` |
-| Artistic achievements | `GET /polon/artisticAchievements` | author name | `authors[].orcid` |
+| Dataset                        | Endpoint                          | Person filter          | ORCID field used to verify           |
+| ------------------------------ | --------------------------------- | ---------------------- | ------------------------------------ |
+| CV (degrees/titles/employment) | `POST /scientist/search`          | `firstName`/`lastName` | `personalData.orcid`                 |
+| Research projects              | `GET /polon/projects`             | project manager name   | `projectManagers[].ORCID`            |
+| Patents / protection rights    | `GET /polon/products`             | inventor name          | `inventors[].persons[].relatedOrcid` |
+| Artistic achievements          | `GET /polon/artisticAchievements` | author name            | `authors[].orcid`                    |
 
 > Publications are intentionally **not** included — RAD-on can serve them
 > (`GET /polon/publications?orcidId=…`), but most bibliography systems already
@@ -31,7 +35,7 @@ Data comes from these live, CORS-open endpoints (verified 2026-07-07):
 ## Install
 
 ```bash
-npm install radon-opendata
+npm install @iplweb/radon-opendata
 ```
 
 ## Quick start
@@ -40,20 +44,27 @@ One call does search → ORCID-verify → normalize for every dataset in paralle
 degrading gracefully if any single endpoint is down:
 
 ```ts
-import { createRadonClient, fetchAchievementsByOrcid } from "radon-opendata";
+import {
+  createRadonClient,
+  fetchAchievementsByOrcid,
+} from "@iplweb/radon-opendata";
 
 const client = createRadonClient(); // defaults to https://radon.nauka.gov.pl/opendata
 
 const result = await fetchAchievementsByOrcid(
   client,
-  { firstName: "Przemysław", lastName: "Kowalczewski", orcid: "0000-0002-0153-4624" },
+  {
+    firstName: "Przemysław",
+    lastName: "Kowalczewski",
+    orcid: "0000-0002-0153-4624",
+  },
   { onError: (endpoint, err) => console.debug("[radon]", endpoint, err) },
 );
 
 if (result.hasAny) {
   console.log(result.cv?.degrees); // [{ name: "Doktor", year: "2016", institution: "…" }, …]
-  console.log(result.projects);    // [{ title, competition, funds, startDate, endDate, … }]
-  console.log(result.patents);     // [{ title, type, publicationNumber, … }]
+  console.log(result.projects); // [{ title, competition, funds, startDate, endDate, … }]
+  console.log(result.patents); // [{ title, type, publicationNumber, … }]
   console.log(result.artisticAchievements);
 }
 ```
@@ -68,8 +79,10 @@ from a page — no proxy, no key, no login:
 
 ```html
 <script type="module">
-  import { createRadonClient, fetchAchievementsByOrcid }
-    from "https://esm.sh/radon-opendata";
+  import {
+    createRadonClient,
+    fetchAchievementsByOrcid,
+  } from "https://esm.sh/@iplweb/radon-opendata";
 
   const el = document.querySelector("#radon");
   const result = await fetchAchievementsByOrcid(createRadonClient(), {
@@ -93,7 +106,7 @@ import {
   extractScientistCv,
   extractProject,
   orcidMatches,
-} from "radon-opendata";
+} from "@iplweb/radon-opendata";
 
 const client = createRadonClient({
   // baseUrl: "https://your-proxy.example/rad",  // e.g. a same-origin proxy
@@ -113,7 +126,7 @@ const projects = filterProjectsByOrcid(
 ### Exports
 
 - **Client:** `createRadonClient(options?)` → `{ searchScientist, fetchProjects,
-  fetchPatents, fetchArtisticAchievements }`. Options: `baseUrl`, `fetch`.
+fetchPatents, fetchArtisticAchievements }`. Options: `baseUrl`, `fetch`.
 - **ORCID:** `normalizeOrcid(value)`, `orcidMatches(a, b)`.
 - **Selectors:** `pickScientistByOrcid`, `filterProjectsByOrcid`,
   `filterPatentsByOrcid`, `filterAchievementsByOrcid`.

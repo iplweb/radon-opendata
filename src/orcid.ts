@@ -5,7 +5,9 @@
  * Returns `null` when the value is missing or not a well-formed ORCID, so the
  * result can be compared safely without accidental empty-string matches.
  */
-export function normalizeOrcid(value: string | null | undefined): string | null {
+export function normalizeOrcid(
+  value: string | null | undefined,
+): string | null {
   if (value == null) return null;
   const stripped = value
     .trim()

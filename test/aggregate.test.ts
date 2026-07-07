@@ -88,7 +88,10 @@ describe("fetchAchievementsByOrcid", () => {
     const client = stubClient({
       searchScientist: async () => [{ personalData: { orcid: OTHER } }],
     });
-    const out = await fetchAchievementsByOrcid(client, { lastName: "K", orcid: ME });
+    const out = await fetchAchievementsByOrcid(client, {
+      lastName: "K",
+      orcid: ME,
+    });
     expect(out.cv).toBeNull();
     expect(out.hasAny).toBe(false);
   });

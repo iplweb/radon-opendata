@@ -92,7 +92,9 @@ describe("extractPatent", () => {
 
   it("falls back to the first productTitles value when there is no Polish one", () => {
     expect(
-      extractPatent({ productTitles: [{ code: "angielski", value: "Only EN" }] }).title,
+      extractPatent({
+        productTitles: [{ code: "angielski", value: "Only EN" }],
+      }).title,
     ).toBe("Only EN");
   });
 });
@@ -106,7 +108,14 @@ describe("extractArtisticAchievement", () => {
       awards: [{ competitionName: "Grand Prix", awardYear: "2022" }],
     };
     const out = extractArtisticAchievement(a);
-    expect(out).toMatchObject({ title: "Koncert", kind: "Muzyka", year: "2022" });
-    expect(out.awards[0]).toMatchObject({ competition: "Grand Prix", year: "2022" });
+    expect(out).toMatchObject({
+      title: "Koncert",
+      kind: "Muzyka",
+      year: "2022",
+    });
+    expect(out.awards[0]).toMatchObject({
+      competition: "Grand Prix",
+      year: "2022",
+    });
   });
 });
