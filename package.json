@@ -1,0 +1,58 @@
+{
+  "name": "radon-opendata",
+  "version": "0.1.0",
+  "description": "Zero-dependency, framework-agnostic browser/Node client for the Polish RAD-on OpenData API (radon.nauka.gov.pl) — look up scientists, projects, patents and artistic achievements, with ORCID-based verification.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "keywords": [
+    "radon",
+    "polon",
+    "opendata",
+    "nauka",
+    "orcid",
+    "science",
+    "poland",
+    "research",
+    "api-client"
+  ],
+  "author": "IPLWeb <biuro@iplweb.pl>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iplweb/radon-opendata.git"
+  },
+  "homepage": "https://github.com/iplweb/radon-opendata#readme",
+  "bugs": {
+    "url": "https://github.com/iplweb/radon-opendata/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
