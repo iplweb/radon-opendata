@@ -1,5 +1,6 @@
 {
   "name": "@iplweb/radon-opendata",
+  "funding": "https://buymeacoffee.com/mpasternak",
   "version": "0.1.1",
   "publishConfig": {
     "access": "public"
